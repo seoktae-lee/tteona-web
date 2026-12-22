@@ -201,7 +201,7 @@
   <!-- ===== 한국어 ===== -->
   <div id="ko" class="lang-section active">
     <h1>개인정보처리방침</h1>
-    <p class="effective-date">시행일: 2026년 5월 12일 &nbsp;·&nbsp; 최종 업데이트: 2026년 7월 20일</p>
+    <p class="effective-date">시행일: 2026년 5월 12일 &nbsp;·&nbsp; 최종 업데이트: 2026년 12월 22일</p>
 
     <h2>1. 개요</h2>
     <p>본 개인정보처리방침은 AERON(이하 "서비스 제공자")이 운영하는 모바일 애플리케이션 "떠나"(이하 "앱")가 이용자의 개인정보를 어떻게 수집·이용·보관·파기하는지 설명합니다.</p>
@@ -243,7 +243,8 @@
     <ul>
       <li><strong>카메라·마이크</strong>: 장소에서 영상 촬영 시 사용</li>
       <li><strong>사진 라이브러리(쓰기)</strong>: 완성된 브이로그를 기기 앨범에 저장할 때 사용</li>
-      <li>촬영된 영상 클립은 브이로그 생성 전까지 기기 내 앱 전용 폴더에 임시 저장되며, 브이로그 생성이 완료되면 자동 삭제됩니다. 영상 클립은 서버로 전송되지 않습니다.</li>
+      <li>촬영된 영상 클립은 브이로그 생성 전까지 기기 내 앱 전용 폴더에 임시 저장되며, 브이로그 생성이 완료되면 자동 삭제됩니다.</li>
+      <li>서버에서 브이로그를 만드는 경우 선택한 영상 클립이 서버로 전송됩니다. 서버에 저장된 클립과 완성 영상은 완성 후 7일(실패한 작업은 3일, 업로드가 끝나지 않은 작업은 24시간)이 지나면 자동 삭제됩니다.</li>
     </ul>
 
     <h2>3. 개인정보의 이용 목적</h2>
@@ -299,10 +300,22 @@
     <h2>5. 개인정보 처리 위탁</h2>
     <p>서비스 제공자는 서비스 운영을 위해 아래와 같이 개인정보 처리를 위탁합니다.</p>
     <ul>
-      <li><strong>수탁자</strong>: Google (Firebase) · Google 로그인 · Apple · 카카오 · OpenWeatherMap</li>
-      <li><strong>위탁 업무</strong>: 인증, 데이터 저장, 푸시 알림 처리, 소셜 로그인, 장소 검색, 날씨 정보 조회</li>
-      <li><strong>위탁 항목</strong>: 계정 식별자, 프로필 정보, FCM 토큰, 여행·그룹 데이터, 장소 검색 쿼리, 위치 좌표 (각 업무에 필요한 범위)</li>
+      <li><strong>수탁자</strong>: Google (Firebase) · Google 로그인 · Apple · 카카오 · OpenWeatherMap · Oracle (서비스 서버)</li>
+      <li><strong>위탁 업무</strong>: 인증, 데이터 저장, 푸시 알림 처리, 소셜 로그인, 장소 검색, 날씨 정보 조회, 서비스 서버 운영 및 데이터 보관</li>
+      <li><strong>위탁 항목</strong>: 계정 식별자, 프로필 정보, FCM 토큰, 여행·그룹 데이터, 장소 검색 쿼리, 위치 좌표, 그룹 채팅 메시지·이미지, 브이로그 영상 (각 업무에 필요한 범위)</li>
     </ul>
+
+    <h3>5-1. 개인정보의 국외 이전</h3>
+    <p>서비스 제공자는 서비스 서버 운영을 위해 아래와 같이 개인정보를 국외에 보관(처리위탁)합니다.</p>
+    <table>
+      <tr><th>이전받는 자</th><td>Oracle Corporation (Oracle Cloud Infrastructure)<br>개인정보 문의: <a href="https://www.oracle.com/legal/privacy/" target="_blank">Oracle 개인정보 보호 안내</a></td></tr>
+      <tr><th>이전 국가</th><td>일본 (도쿄 리전)</td></tr>
+      <tr><th>이전 시기 및 방법</th><td>2026년 12월부터, 서비스 이용 시 암호화된 네트워크(TLS)를 통해 전송·보관</td></tr>
+      <tr><th>이전 항목</th><td>계정 식별자, 푸시 알림 토큰, 그룹 채팅 메시지·이미지 및 읽음 기록, 프로필 사진, 코스 썸네일, 브이로그 제작용 영상 클립 및 완성 영상, 서비스 이용 통계, 위치정보 이용·제공 사실 확인자료</td></tr>
+      <tr><th>이용 목적</th><td>서비스 서버 운영(API, 그룹 채팅, 브이로그 합성, 데이터 보관)</td></tr>
+      <tr><th>보유 및 이용 기간</th><td>회원 탈퇴 또는 위탁 계약 종료 시까지. 브이로그 영상은 2-5의 기간, 법령에 보존 의무가 있는 자료는 해당 기간 동안 보관합니다.</td></tr>
+    </table>
+    <p>국외 이전을 원하지 않으시면 아래 문의처로 거부 의사를 알려 주세요. 이 경우 서버를 거치는 기능(그룹 채팅, 프로필 사진, 서버 브이로그 등)의 이용이 제한될 수 있습니다.</p>
 
     <h2>6. 개인정보 보유 및 파기</h2>
     <ul>
@@ -351,7 +364,7 @@
   <!-- ===== English ===== -->
   <div id="en" class="lang-section">
     <h1>Privacy Policy</h1>
-    <p class="effective-date">Effective Date: May 12, 2026 &nbsp;·&nbsp; Last Updated: July 20, 2026</p>
+    <p class="effective-date">Effective Date: May 12, 2026 &nbsp;·&nbsp; Last Updated: December 22, 2026</p>
 
     <h2>1. Overview</h2>
     <p>This Privacy Policy explains how AERON (the "Service Provider") collects, uses, stores, and deletes personal information through the mobile application "떠나 (Tteona)" (the "App").</p>
@@ -392,7 +405,8 @@
     <ul>
       <li><strong>Camera &amp; Microphone</strong>: Used to record videos at each location</li>
       <li><strong>Photo Library (write access)</strong>: Used to save the completed vlog to the device's camera roll</li>
-      <li>Recorded video clips are stored temporarily in a private app folder on-device until vlog generation is complete, at which point they are automatically deleted. Clips are never uploaded to any server.</li>
+      <li>Recorded video clips are stored temporarily in a private app folder on-device until vlog generation is complete, at which point they are automatically deleted.</li>
+      <li>When a vlog is made on our server, the selected clips are uploaded to the server. Clips and finished videos stored on the server are automatically deleted 7 days after completion (3 days for failed jobs, 24 hours for unfinished uploads).</li>
     </ul>
 
     <h2>3. How We Use Your Information</h2>
@@ -448,10 +462,22 @@
     <h2>5. Data Processing Delegation</h2>
     <p>The Service Provider delegates certain data processing activities as follows:</p>
     <ul>
-      <li><strong>Processors</strong>: Google (Firebase) · Google Sign-In · Apple · Kakao · OpenWeatherMap</li>
-      <li><strong>Delegated tasks</strong>: Authentication, data storage, push notifications, social login, place search, weather lookup</li>
-      <li><strong>Data shared</strong>: Account identifiers, profile data, FCM token, trip and group data, place search queries, location coordinates (limited to what each task requires)</li>
+      <li><strong>Processors</strong>: Google (Firebase) · Google Sign-In · Apple · Kakao · OpenWeatherMap · Oracle (service server)</li>
+      <li><strong>Delegated tasks</strong>: Authentication, data storage, push notifications, social login, place search, weather lookup, service server operation and data storage</li>
+      <li><strong>Data shared</strong>: Account identifiers, profile data, FCM token, trip and group data, place search queries, location coordinates, group chat messages and images, vlog videos (limited to what each task requires)</li>
     </ul>
+
+    <h3>5-1. International Data Transfer</h3>
+    <p>To operate our service server, the Service Provider stores personal information outside Korea (delegated processing) as follows.</p>
+    <table>
+      <tr><th>Recipient</th><td>Oracle Corporation (Oracle Cloud Infrastructure)<br>Privacy contact: <a href="https://www.oracle.com/legal/privacy/" target="_blank">Oracle Privacy</a></td></tr>
+      <tr><th>Country</th><td>Japan (Tokyo region)</td></tr>
+      <tr><th>When and how</th><td>From December 2026, transmitted over encrypted connections (TLS) and stored when you use the service</td></tr>
+      <tr><th>Data transferred</th><td>Account identifiers, push notification tokens, group chat messages, images and read receipts, profile photos, course thumbnails, vlog clips and finished videos, service usage statistics, records of location information use and provision</td></tr>
+      <tr><th>Purpose</th><td>Operating the service server (API, group chat, vlog rendering, data storage)</td></tr>
+      <tr><th>Retention</th><td>Until account deletion or the end of the processing contract. Vlog videos follow the periods in 2-5; records that the law requires us to keep are kept for the required period.</td></tr>
+    </table>
+    <p>If you do not want your data transferred abroad, let us know at the contact below. Features that go through our server (group chat, profile photos, server-made vlogs, etc.) may then be limited.</p>
 
     <h2>6. Retention &amp; Deletion</h2>
     <ul>
@@ -500,7 +526,7 @@
   <!-- ===== 日本語 ===== -->
   <div id="ja" class="lang-section">
     <h1>プライバシーポリシー</h1>
-    <p class="effective-date">施行日: 2026年5月12日 &nbsp;·&nbsp; 最終更新: 2026年7月20日</p>
+    <p class="effective-date">施行日: 2026年5月12日 &nbsp;·&nbsp; 最終更新: 2026年12月22日</p>
 
     <h2>1. 概要</h2>
     <p>本プライバシーポリシーは、AERON(以下「サービス提供者」)が運営するモバイルアプリケーション「떠나(Tteona)」(以下「本アプリ」)が、利用者の個人情報をどのように収集・利用・保管・破棄するかを説明します。</p>
@@ -542,7 +568,8 @@
     <ul>
       <li><strong>カメラ・マイク</strong>: 場所での動画撮影時に使用</li>
       <li><strong>フォトライブラリ(書き込み)</strong>: 完成したVlogを端末のアルバムに保存する際に使用</li>
-      <li>撮影された動画クリップはVlog生成前まで端末内のアプリ専用フォルダに一時保存され、Vlog生成が完了すると自動的に削除されます。動画クリップはサーバーへ送信されません。</li>
+      <li>撮影された動画クリップはVlog生成前まで端末内のアプリ専用フォルダに一時保存され、Vlog生成が完了すると自動的に削除されます。</li>
+      <li>サーバーでVlogを作成する場合、選択した動画クリップがサーバーへ送信されます。サーバーに保存されたクリップと完成動画は、完成から7日(失敗した作業は3日、アップロードが完了していない作業は24時間)が経過すると自動的に削除されます。</li>
     </ul>
 
     <h2>3. 個人情報の利用目的</h2>
@@ -598,10 +625,22 @@
     <h2>5. 個人情報の取扱いの委託</h2>
     <p>サービス提供者はサービス運営のため、次のとおり個人情報の取扱いを委託します。</p>
     <ul>
-      <li><strong>受託者</strong>: Google (Firebase) · Googleログイン · Apple · Kakao · OpenWeatherMap</li>
-      <li><strong>委託業務</strong>: 認証、データ保存、プッシュ通知処理、ソーシャルログイン、場所検索、天気情報照会</li>
-      <li><strong>委託項目</strong>: アカウント識別子、プロフィール情報、FCMトークン、旅行・グループデータ、場所検索クエリ、位置座標(各業務に必要な範囲)</li>
+      <li><strong>受託者</strong>: Google (Firebase) · Googleログイン · Apple · Kakao · OpenWeatherMap · Oracle(サービスサーバー)</li>
+      <li><strong>委託業務</strong>: 認証、データ保存、プッシュ通知処理、ソーシャルログイン、場所検索、天気情報照会、サービスサーバーの運営及びデータ保管</li>
+      <li><strong>委託項目</strong>: アカウント識別子、プロフィール情報、FCMトークン、旅行・グループデータ、場所検索クエリ、位置座標、グループチャットのメッセージ・画像、Vlog動画(各業務に必要な範囲)</li>
     </ul>
+
+    <h3>5-1. 個人情報の国外移転</h3>
+    <p>サービス提供者はサービスサーバーの運営のため、次のとおり個人情報を国外で保管(取扱いの委託)します。</p>
+    <table>
+      <tr><th>移転先</th><td>Oracle Corporation (Oracle Cloud Infrastructure)<br>個人情報のお問い合わせ: <a href="https://www.oracle.com/legal/privacy/" target="_blank">Oracle プライバシー</a></td></tr>
+      <tr><th>移転国</th><td>日本(東京リージョン)</td></tr>
+      <tr><th>移転の時期及び方法</th><td>2026年12月から、サービス利用時に暗号化された通信(TLS)で送信・保管</td></tr>
+      <tr><th>移転項目</th><td>アカウント識別子、プッシュ通知トークン、グループチャットのメッセージ・画像及び既読記録、プロフィール写真、コースのサムネイル、Vlog作成用の動画クリップ及び完成動画、サービス利用統計、位置情報の利用・提供事実の確認資料</td></tr>
+      <tr><th>利用目的</th><td>サービスサーバーの運営(API、グループチャット、Vlog合成、データ保管)</td></tr>
+      <tr><th>保有及び利用期間</th><td>退会又は委託契約の終了まで。Vlog動画は2-5の期間、法令で保存義務がある資料は当該期間保管します。</td></tr>
+    </table>
+    <p>国外移転を希望されない場合は、下記のお問い合わせ先までお知らせください。この場合、サーバーを経由する機能(グループチャット、プロフィール写真、サーバーでのVlog作成など)の利用が制限される場合があります。</p>
 
     <h2>6. 個人情報の保有及び破棄</h2>
     <ul>
