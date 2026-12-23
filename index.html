@@ -59,6 +59,7 @@
       transition: border-color 0.3s;
     }
     .navbar.scrolled { border-bottom-color: rgba(0,0,0,0.06); }
+    .navbar > .container { height: 100%; }
     .nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; position: relative; }
     .nav-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
     .nav-logo img { height: 26px; width: auto; }
@@ -405,6 +406,77 @@
     body.hero-cta-visible .nav-actions {
       opacity: 0; pointer-events: none; transform: translateY(-6px);
     }
+
+    /* ══ 2026-12 개편: 깔끔 + 인터랙티브 ══ */
+    #progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 120;
+      background: linear-gradient(90deg, #FF8A5B, var(--orange)); transform-origin: 0 50%; transform: scaleX(0); }
+
+    .hero { overflow: hidden; }
+    .hero > :not(.hero-blobs):not(.scroll-hint) { position: relative; z-index: 1; }
+    .hero-blobs { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+    .hero-blobs span { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55;
+      translate: calc(var(--px, 0) * var(--d)) calc(var(--py, 0) * var(--d)); transition: translate .6s cubic-bezier(.2,.7,.2,1); }
+    .hero-blobs span:nth-child(1) { --d: 40px; width: 460px; height: 460px; left: -120px; top: 12%; background: #FFD3BD; animation: drift 14s ease-in-out infinite; }
+    .hero-blobs span:nth-child(2) { --d: -55px; width: 380px; height: 380px; right: -90px; top: 6%; background: #FFE6C7; animation: drift 17s ease-in-out infinite reverse; }
+    .hero-blobs span:nth-child(3) { --d: 30px; width: 320px; height: 320px; left: 42%; bottom: -120px; background: #FFC7AE; opacity: .4; animation: drift 20s ease-in-out infinite; }
+    @keyframes drift { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(30px,-24px) scale(1.08); } }
+
+    .hero h1 .ln { display: block; overflow: hidden; padding-bottom: .06em; }
+    .hero h1 .ln > span { display: inline-block; animation: lineUp .9s cubic-bezier(.2,.8,.2,1) both; }
+    .hero h1 .ln:nth-child(2) > span { animation-delay: .12s; }
+    .hero-badge, .hero-sub, .hero .store-row { animation: fadeUp .8s cubic-bezier(.2,.8,.2,1) both; }
+    .hero-sub { animation-delay: .25s; }
+    .hero .store-row { animation-delay: .35s; }
+    @keyframes lineUp { from { transform: translateY(105%); } to { transform: none; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+    .hero-naru { cursor: pointer; translate: var(--nx, 0) var(--ny, 0); rotate: var(--nr, 0deg);
+      transition: translate .5s cubic-bezier(.2,.7,.2,1), rotate .5s cubic-bezier(.2,.7,.2,1); }
+    .hero-naru.hop { animation: hop .6s cubic-bezier(.3,1.6,.5,1); }
+    @keyframes hop { 0% { scale: 1; } 30% { scale: 1.08 .92; } 55% { scale: .96 1.06; } 100% { scale: 1; } }
+    .naru-wrap { position: relative; display: inline-block; }
+    .naru-tip { position: absolute; top: 40px; left: calc(100% - 6px); white-space: nowrap;
+      background: #fff; color: var(--orange); font-size: 12.5px; font-weight: 700; padding: 6px 12px;
+      border-radius: 14px 14px 14px 4px; box-shadow: 0 6px 18px rgba(0,0,0,.08);
+      opacity: 0; transform: translateY(6px) scale(.95); transition: opacity .25s, transform .25s; pointer-events: none; }
+    .naru-wrap:hover .naru-tip { opacity: 1; transform: none; }
+
+    .btn-primary, .btn-store2 { translate: var(--mx, 0) var(--my, 0); transition: transform .18s, box-shadow .18s, translate .25s cubic-bezier(.2,.7,.2,1); }
+
+    /* 장면 카드: 커서를 따라 빛 + 살짝 기울기 */
+    .journey { perspective: 1600px; }
+    .scene { transition: rotate .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+    .scene::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 0%), rgba(255,107,53,.10), transparent 60%);
+      opacity: 0; transition: opacity .3s; }
+    .scene.dark::before { background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 0%), rgba(255,179,138,.16), transparent 60%); }
+    .scene:hover::before { opacity: 1; }
+    .scene:hover { box-shadow: 0 26px 60px rgba(30,20,10,0.16); }
+    .scene .sshot { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+    .scene:hover .sshot { transform: translateY(-4px) scale(1.02); }
+    .scene > * { position: relative; }
+
+    /* 여정 시계: 스크롤에 따라 시간이 흐른다 */
+    #clock { position: fixed; left: 50%; bottom: 22px; z-index: 90; translate: -50% 0;
+      display: flex; align-items: center; gap: 8px; padding: 9px 16px 9px 12px; border-radius: 100px;
+      background: rgba(255,255,255,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(0,0,0,.06); box-shadow: 0 8px 24px rgba(0,0,0,.08);
+      font-size: 13px; font-weight: 700; color: #333; font-variant-numeric: tabular-nums;
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s, transform .3s, background .5s, color .5s; }
+    #clock.on { opacity: 1; transform: none; }
+    #clock i { font-size: 17px; color: var(--orange); transition: color .5s; }
+    #clock .bar { width: 72px; height: 4px; border-radius: 4px; background: rgba(0,0,0,.08); overflow: hidden; }
+    #clock .bar b { display: block; height: 100%; width: 0; background: var(--orange); border-radius: 4px; }
+    #clock.night { background: rgba(23,42,50,.86); color: #fff; border-color: rgba(255,255,255,.1); }
+    #clock.night i { color: #FFD27A; }
+    #clock.night .bar { background: rgba(255,255,255,.15); }
+
+    footer .powered-by img { height: 16px; border-radius: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-blobs span, .hero h1 .ln > span, .hero-badge, .hero-sub, .hero .store-row { animation: none; }
+      .hero-naru, .btn-primary, .btn-store2, .scene { translate: none; rotate: none; }
+    }
   </style>
   <link rel="canonical" href="https://tteona.kr/">
   <meta property="og:site_name" content="떠나 tteona">
@@ -464,6 +536,7 @@
 </head>
 <body>
 
+<div id="progress"></div>
 <div id="bg-layer"></div>
 <div id="stars"></div>
 
@@ -531,10 +604,11 @@
 
 <!-- HERO : 여정의 시작 -->
 <section class="hero">
+  <div class="hero-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="hero-badge">
     <i class="ph-fill ph-seal-check"></i> KISA 2026 클라우드 지원사업 선정
   </div>
-  <h1>오늘 하루가<br><em>하나의 여행</em>이 되도록</h1>
+  <h1><span class="ln"><span>오늘 하루가</span></span><span class="ln"><span><em>하나의 여행</em>이 되도록</span></span></h1>
   <p class="hero-sub">코스를 그리고, 함께 걷고, 발견하고, 영상으로 남기는<br>떠나의 하루를 스크롤로 따라와 보세요.</p>
   <div class="store-row">
     <a class="btn-primary" href="https://apps.apple.com/kr/app/%EB%96%A0%EB%82%98/id6767218543">
@@ -546,7 +620,7 @@
       Google Play
     </a>
   </div>
-  <img class="hero-naru" src="/tteoni-front.png" alt="나루">
+  <div class="naru-wrap"><img class="hero-naru" src="/tteoni-front.png" alt="나루"><span class="naru-tip">눌러 보세요!</span></div>
   <div class="scroll-hint">
     <span>여정 시작</span>
     <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -671,6 +745,8 @@
 
 </div>
 
+<div id="clock" aria-hidden="true"><i class="ph-fill ph-sun-horizon"></i><span id="clockTime">AM 09:00</span><span class="bar"><b id="clockBar"></b></span></div>
+
 <!-- CTA : 도착 -->
 <section class="cta" id="cta">
   <div class="arrival-label">JOURNEY COMPLETE</div>
@@ -725,7 +801,7 @@
         </div>
         <div class="powered-by">
           <span>Powered by</span>
-          <img src="/aeron-logo.jpg" alt="AERON">
+          <img src="/aeron-logo-navy.svg?v=1" alt="AERON">
         </div>
       </div>
     </div>
@@ -896,6 +972,95 @@
     if (a.href.indexOf('apps.apple.com') > -1) beacon('ios');
     else if (a.href.indexOf('play.google.com') > -1) beacon('android');
   }, true);
+})();
+</script>
+<script>
+// ══ 2026-12 개편: 인터랙션 ══
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // 상단 진행 막대 + 여정 시계
+  var bar = document.getElementById('progress');
+  var clock = document.getElementById('clock'), cTime = document.getElementById('clockTime'), cBar = document.getElementById('clockBar');
+  var cIcon = clock.querySelector('i');
+  var journey = document.getElementById('journey');
+  var scenes = [].slice.call(document.querySelectorAll('.scene'));
+  var TIMES = [540, 750, 1020, 1260];
+  function fmt(min) {
+    var h = Math.floor(min / 60), m = Math.floor(min % 60 / 10) * 10;
+    var ap = h < 12 ? 'AM' : 'PM';
+    return ap + ' ' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  }
+  function onScroll() {
+    var d = document.documentElement, max = d.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+    var r = journey.getBoundingClientRect();
+    var on = r.top < innerHeight * 0.55 && r.bottom > innerHeight * 0.5;
+    clock.classList.toggle('on', on);
+    // 화면 가운데에 온 장면 카드의 시각에 맞춰 시간을 보간한다 (09:00 → 12:30 → 17:00 → 21:00)
+    var mid = innerHeight / 2, ys = scenes.map(function (c) { var q = c.getBoundingClientRect(); return q.top + q.height / 2; });
+    var min = TIMES[0];
+    if (mid >= ys[ys.length - 1]) min = TIMES[TIMES.length - 1];
+    else for (var i = 0; i < ys.length - 1; i++) {
+      if (mid >= ys[i] && mid < ys[i + 1]) { min = TIMES[i] + (TIMES[i + 1] - TIMES[i]) * (mid - ys[i]) / (ys[i + 1] - ys[i]); break; }
+    }
+    var p = (min - TIMES[0]) / (TIMES[TIMES.length - 1] - TIMES[0]);
+    cTime.textContent = fmt(min);
+    cBar.style.width = (p * 100).toFixed(1) + '%';
+    clock.classList.toggle('night', min >= 1170);
+    cIcon.className = 'ph-fill ' + (min < 600 ? 'ph-sun-horizon' : min < 960 ? 'ph-sun' : min < 1170 ? 'ph-sun-horizon' : 'ph-moon-stars');
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  // 나루: 누르면 폴짝 + 포즈 바꾸기
+  var naru = document.querySelector('.hero-naru');
+  var poses = ['/tteoni-front.png', '/tteoni-wink.png', '/tteoni-jump.png', '/tteoni-thumbsup.png'], pi = 0;
+  poses.forEach(function (src) { var i = new Image(); i.src = src; });
+  naru.addEventListener('click', function () {
+    pi = (pi + 1) % poses.length; naru.src = poses[pi];
+    naru.classList.remove('hop'); void naru.offsetWidth; naru.classList.add('hop');
+  });
+
+  if (reduce || !fine) return;
+
+  // 히어로: 커서를 따라 배경과 나루가 살짝 움직인다
+  var hero = document.querySelector('.hero'), blobs = document.querySelector('.hero-blobs');
+  hero.addEventListener('pointermove', function (e) {
+    var px = e.clientX / innerWidth - 0.5, py = e.clientY / innerHeight - 0.5;
+    blobs.style.setProperty('--px', px); blobs.style.setProperty('--py', py);
+    naru.style.setProperty('--nx', (px * 26).toFixed(1) + 'px');
+    naru.style.setProperty('--ny', (py * 14).toFixed(1) + 'px');
+    naru.style.setProperty('--nr', (px * 10).toFixed(1) + 'deg');
+  });
+  hero.addEventListener('pointerleave', function () {
+    blobs.style.setProperty('--px', 0); blobs.style.setProperty('--py', 0);
+    ['--nx', '--ny', '--nr'].forEach(function (k) { naru.style.removeProperty(k); });
+  });
+
+  // 스토어 버튼: 커서 쪽으로 살짝 끌려온다
+  document.querySelectorAll('.btn-primary, .btn-store2').forEach(function (b) {
+    b.addEventListener('pointermove', function (e) {
+      var r = b.getBoundingClientRect();
+      b.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + 'px');
+      b.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px');
+    });
+    b.addEventListener('pointerleave', function () { b.style.removeProperty('--mx'); b.style.removeProperty('--my'); });
+  });
+
+  // 장면 카드: 커서 위치에 빛, 살짝 기울기
+  document.querySelectorAll('.scene').forEach(function (c) {
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--sx', (x * 100).toFixed(1) + '%');
+      c.style.setProperty('--sy', (y * 100).toFixed(1) + '%');
+      if (innerWidth > 900) c.style.rotate = (0.5 - y).toFixed(3) + ' ' + (x - 0.5).toFixed(3) + ' 0 3deg';
+    });
+    c.addEventListener('pointerleave', function () { c.style.rotate = ''; });
+  });
 })();
 </script>
 </body>
