@@ -461,6 +461,13 @@
       .nav-links, .nav-actions { display: none; }
       .hamburger { display: flex; }
     }
+    /* 상단바: 로고 · 메뉴 · 스토어 버튼을 3칸으로 나눠 메뉴가 화면 정중앙에 오게 한다 */
+    @media (min-width: 981px) {
+      .nav-inner { display: grid; grid-template-columns: 1fr auto 1fr; }
+      .nav-links { margin: 0; justify-self: center; }
+      .nav-logo { justify-self: start; }
+      .nav-actions { justify-self: end; }
+    }
   </style>
   <link rel="canonical" href="https://tteona.kr/about.html">
   <meta property="og:type" content="website">
